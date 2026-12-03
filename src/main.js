@@ -159,3 +159,11 @@ document.getElementById("btn-heidisql").onclick = () => {
 
 refresh();
 setInterval(refresh, 3000);
+
+// Eventos del modal Acerca de
+const aboutModal = document.getElementById("about-backdrop");
+document.getElementById("btn-open-about").onclick = () => aboutModal.classList.remove("hidden");
+document.getElementById("btn-close-about").onclick = () => aboutModal.classList.add("hidden");
+aboutModal.onclick = (e) => {
+  if (e.target === aboutModal) aboutModal.classList.add("hidden");
+};

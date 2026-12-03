@@ -344,3 +344,61 @@ input:checked + .slider:before {
   gap: 8px;
   margin-top: 6px;
 }
+
+/* About Modal estilo macOS */
+.about-sheet {
+  text-align: center;
+  width: 320px;
+  padding: 24px 20px 18px;
+}
+.about-logo {
+  width: 72px;
+  height: 72px;
+  border-radius: 16px;
+  margin: 0 auto 12px;
+  display: block;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+}
+.about-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+}
+.about-version {
+  display: inline-block;
+  margin-top: 4px;
+  font-size: 11px;
+  opacity: 0.65;
+}
+.about-desc {
+  margin: 12px 0;
+  font-size: 12.5px;
+  line-height: 1.45;
+  opacity: 0.85;
+}
+.about-meta {
+  background: rgba(128, 128, 128, 0.1);
+  border-radius: 8px;
+  padding: 10px;
+  font-size: 12px;
+  margin-bottom: 16px;
+}
+.about-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 6px;
+  color: #007aff;
+  text-decoration: none;
+  font-weight: 500;
+}
+.about-link:hover {
+  text-decoration: underline;
+}
+.about-footer {
+  display: flex;
+  justify-content: center;
+}
+.about-footer .btn-mac {
+  min-width: 100px;
+}

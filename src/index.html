@@ -6,68 +6,89 @@
     <title>LaraLinux</title>
     <link rel="stylesheet" href="icons/bootstrap-icons.min.css" />
     <link rel="stylesheet" href="styles.css" />
-    <script type="module" src="/main.js" defer></script>
   </head>
   <body>
-    <div class="window">
-      <header class="toolbar">
-        <div class="toolbar-title">
-          <i class="bi bi-hdd-stack"></i>
-          <span>Servicios Locales</span>
-        </div>
-        <div class="toolbar-actions">
-          <button id="btn-heidisql" class="mac-btn" title="Abrir cliente SQL">
-            <i class="bi bi-database"></i>
-            <span>HeidiSQL</span>
+    <div class="app-window">
+      <header class="topbar">
+        <h1>Servicios Locales</h1>
+        <div class="topbar-actions">
+          <button id="btn-heidisql" class="btn-mac" title="Abrir HeidiSQL">
+            <i class="bi bi-database-gear"></i> HeidiSQL
           </button>
-          <button id="btn-open-modal" class="mac-btn" title="Añadir servicio">
+          <button id="btn-open-modal" class="btn-mac btn-icon" title="Añadir servicio">
             <i class="bi bi-plus-lg"></i>
+          </button>
+          <button id="btn-open-about" class="btn-mac btn-icon" title="Acerca de LaraLinux">
+            <i class="bi bi-info-circle"></i>
           </button>
         </div>
       </header>
 
       <main class="content">
-        <div class="section-label">MOTORES DE BASE DE DATOS Y SERVICIOS</div>
-        <div id="services-list" class="grouped-list"></div>
+        <div class="section-title">MOTORES DE BASE DE DATOS Y SERVICIOS</div>
+        <div id="services-list" class="services-card"></div>
       </main>
 
-      <footer class="statusbar">
-        <span id="status-text" class="status-hint">Listo</span>
-        <div class="footer-btns">
-          <button id="btn-stop-all" class="mac-btn">Detener todo</button>
-          <button id="btn-start-all" class="mac-btn primary">Iniciar todo</button>
+      <footer class="bottombar">
+        <span id="status-text" class="status-msg">Listo</span>
+        <div class="bottom-actions">
+          <button id="btn-stop-all" class="btn-mac">Detener todo</button>
+          <button id="btn-start-all" class="btn-mac btn-primary">Iniciar todo</button>
         </div>
       </footer>
     </div>
 
-    <!-- Modal estilo hoja de macOS -->
+    <!-- Modal Agregar / Editar Servicio -->
     <div id="modal-backdrop" class="modal-backdrop hidden">
       <div class="mac-sheet">
         <h3>Nuevo servicio</h3>
-        <label>
-          <span>Nombre</span>
-          <input id="inp-name" type="text" placeholder="Ej. Nginx, Redis, MariaDB" />
-        </label>
-        <label>
-          <span>Tipo</span>
+        <div class="form-group">
+          <label>Nombre visible</label>
+          <input id="inp-name" type="text" placeholder="Ej. Redis o Nginx" />
+        </div>
+        <div class="form-group">
+          <label>Tipo de motor</label>
           <select id="inp-kind">
             <option value="systemd">Servicio del sistema (systemd)</option>
-            <option value="docker">Contenedor (Docker)</option>
+            <option value="docker">Contenedor Docker</option>
           </select>
-        </label>
-        <label>
-          <span>Identificador (unidad o contenedor)</span>
-          <input id="inp-target" type="text" placeholder="Ej. nginx o mysql-oficial" />
-        </label>
-        <label>
-          <span>Puerto TCP</span>
-          <input id="inp-port" type="number" placeholder="Ej. 80" />
-        </label>
+        </div>
+        <div class="form-group">
+          <label>Nombre del servicio / contenedor</label>
+          <input id="inp-target" type="text" placeholder="Ej. redis o mi-postgres" />
+        </div>
+        <div class="form-group">
+          <label>Puerto TCP</label>
+          <input id="inp-port" type="number" placeholder="Ej. 6379" />
+        </div>
         <div class="sheet-actions">
-          <button id="btn-cancel-modal" class="mac-btn">Cancelar</button>
-          <button id="btn-save-service" class="mac-btn primary">Guardar</button>
+          <button id="btn-cancel-modal" class="btn-mac">Cancelar</button>
+          <button id="btn-save-service" class="btn-mac btn-primary">Guardar</button>
         </div>
       </div>
     </div>
+
+    <!-- Modal Acerca de (estilo macOS) -->
+    <div id="about-backdrop" class="modal-backdrop hidden">
+      <div class="mac-sheet about-sheet">
+        <img src="icons/logo.png" alt="LaraLinux Logo" class="about-logo" />
+        <h2 class="about-title">LaraLinux</h2>
+        <span class="about-version">Versión 0.1.1 (Native Rust + Tauri)</span>
+        <p class="about-desc">
+          Gestor ultraligero para controlar motores de bases de datos y servicios locales en Linux sin depender de la terminal.
+        </p>
+        <div class="about-meta">
+          <div>Desarrollado por <strong>PelisEcno</strong></div>
+          <a href="https://github.com/PelisEcno/laralinux" target="_blank" class="about-link">
+            <i class="bi bi-github"></i> github.com/PelisEcno/laralinux
+          </a>
+        </div>
+        <div class="about-footer">
+          <button id="btn-close-about" class="btn-mac btn-primary">Cerrar</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="main.js"></script>
   </body>
 </html>
