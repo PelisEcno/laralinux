@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LaraLinux</title>
+    <link rel="stylesheet" href="icons/bootstrap-icons.min.css" />
+    <link rel="stylesheet" href="styles.css" />
+    <script type="module" src="/main.js" defer></script>
+  </head>
+  <body>
+    <div class="window">
+      <header class="toolbar">
+        <div class="toolbar-title">
+          <i class="bi bi-hdd-stack"></i>
+          <span>Servicios Locales</span>
+        </div>
+        <div class="toolbar-actions">
+          <button id="btn-heidisql" class="mac-btn" title="Abrir cliente SQL">
+            <i class="bi bi-database"></i>
+            <span>HeidiSQL</span>
+          </button>
+          <button id="btn-open-modal" class="mac-btn" title="Añadir servicio">
+            <i class="bi bi-plus-lg"></i>
+          </button>
+        </div>
+      </header>
+
+      <main class="content">
+        <div class="section-label">MOTORES DE BASE DE DATOS Y SERVICIOS</div>
+        <div id="services-list" class="grouped-list"></div>
+      </main>
+
+      <footer class="statusbar">
+        <span id="status-text" class="status-hint">Listo</span>
+        <div class="footer-btns">
+          <button id="btn-stop-all" class="mac-btn">Detener todo</button>
+          <button id="btn-start-all" class="mac-btn primary">Iniciar todo</button>
+        </div>
+      </footer>
+    </div>
+
+    <!-- Modal estilo hoja de macOS -->
+    <div id="modal-backdrop" class="modal-backdrop hidden">
+      <div class="mac-sheet">
+        <h3>Nuevo servicio</h3>
+        <label>
+          <span>Nombre</span>
+          <input id="inp-name" type="text" placeholder="Ej. Nginx, Redis, MariaDB" />
+        </label>
+        <label>
+          <span>Tipo</span>
+          <select id="inp-kind">
+            <option value="systemd">Servicio del sistema (systemd)</option>
+            <option value="docker">Contenedor (Docker)</option>
+          </select>
+        </label>
+        <label>
+          <span>Identificador (unidad o contenedor)</span>
+          <input id="inp-target" type="text" placeholder="Ej. nginx o mysql-oficial" />
+        </label>
+        <label>
+          <span>Puerto TCP</span>
+          <input id="inp-port" type="number" placeholder="Ej. 80" />
+        </label>
+        <div class="sheet-actions">
+          <button id="btn-cancel-modal" class="mac-btn">Cancelar</button>
+          <button id="btn-save-service" class="mac-btn primary">Guardar</button>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
