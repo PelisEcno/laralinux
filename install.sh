@@ -1,8 +1,8 @@
 #!/bin/bash
 set -e
-echo "Descargando e instalando LaraLinux..."
+echo "Descargando e instalando la última versión de LaraLinux..."
 TMP_DIR=$(mktemp -d)
-curl -sL "https://github.com/PelisEcno/laralinux/releases/download/v0.1.1/laralinux_0.1.1_x86_64.tar.gz" | tar -xz -C "$TMP_DIR"
+curl -sL "https://github.com/PelisEcno/laralinux/releases/latest/download/laralinux-x86_64.tar.gz" | tar -xz -C "$TMP_DIR"
 sudo install -Dm755 "$TMP_DIR/usr/bin/laralinux" /usr/local/bin/laralinux
 mkdir -p ~/.local/share/icons/hicolor/512x512/apps
 curl -sL "https://raw.githubusercontent.com/PelisEcno/laralinux/main/src-tauri/icons/icon.png" -o ~/.local/share/icons/hicolor/512x512/apps/laralinux.png
