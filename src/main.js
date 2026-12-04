@@ -167,3 +167,10 @@ document.getElementById("btn-close-about").onclick = () => aboutModal.classList.
 aboutModal.onclick = (e) => {
   if (e.target === aboutModal) aboutModal.classList.add("hidden");
 };
+
+const aboutModal = document.getElementById("about-backdrop");
+const btnOpenAbout = document.getElementById("btn-open-about");
+const btnCloseAbout = document.getElementById("btn-close-about");
+if (btnOpenAbout && aboutModal) btnOpenAbout.onclick = () => aboutModal.classList.remove("hidden");
+if (btnCloseAbout && aboutModal) btnCloseAbout.onclick = () => aboutModal.classList.add("hidden");
+if (aboutModal) aboutModal.onclick = (e) => { if (e.target === aboutModal) aboutModal.classList.add("hidden"); };
