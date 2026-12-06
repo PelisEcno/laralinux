@@ -14,4 +14,5 @@ Descarga el paquete correspondiente a tu distribución desde la sección **Relea
 - **Arch Linux / EndeavourOS:** descarga `laralinux_0.1.0_x86_64.tar.gz` o compila con el `PKGBUILD`.
 - **Ubuntu / Debian / Mint:** `sudo dpkg -i laralinux_0.1.0_amd64.deb`
 - **Fedora / openSUSE:** `sudo rpm -i laralinux-0.1.0-1.x86_64.rpm`
-- **Universal:** otorga permisos de ejecución al `.AppImage` (`chmod +x laralinux_0.1.0_amd64.AppImage`) y ejecútalo.
+- **Universal:** otorga permisos de ejecución al `.AppImage` (`chmod +x laralinux_0.1.0_amd64.AppImage`) y ejecútalo. 
+  
