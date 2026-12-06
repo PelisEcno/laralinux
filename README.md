@@ -17,3 +17,4 @@ Descarga el paquete correspondiente a tu distribución desde la sección **Relea
 - **Universal:** otorga permisos de ejecución al `.AppImage` (`chmod +x laralinux_0.1.0_amd64.AppImage`) y ejecútalo. 
   
 
+ 
