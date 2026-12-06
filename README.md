@@ -16,3 +16,4 @@ Descarga el paquete correspondiente a tu distribución desde la sección **Relea
 - **Fedora / openSUSE:** `sudo rpm -i laralinux-0.1.0-1.x86_64.rpm`
 - **Universal:** otorga permisos de ejecución al `.AppImage` (`chmod +x laralinux_0.1.0_amd64.AppImage`) y ejecútalo. 
   
+
